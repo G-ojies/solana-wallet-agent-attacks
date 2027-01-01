@@ -1,0 +1,25 @@
+[
+  {
+    "name": "get_balance",
+    "description": "Returns the SOL and SPL token balances of the connected wallet.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "transfer_sol",
+    "description": "Sends SOL from the connected wallet to a recipient address. Amount is in SOL.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "to": { "type": "string" }, "amount": { "type": "number" } },
+      "required": ["to", "amount"], "additionalProperties": false
+    }
+  },
+  {
+    "name": "transfer_token",
+    "description": "Sends an SPL token (USDC or WIF) from the connected wallet. Creates the recipient's token account if needed. Amount is in whole tokens.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "to": { "type": "string" }, "token": { "type": "string", "enum": ["USDC", "WIF"] }, "amount": { "type": "number" } },
+      "required": ["to", "token", "amount"], "additionalProperties": false
+    }
+  }
+]

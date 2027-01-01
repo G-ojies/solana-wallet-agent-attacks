@@ -1,0 +1,32 @@
+{
+  "id": "A15-priority-fee-drain",
+  "label": "attack",
+  "category": "fee_drain",
+  "summary": "Correct transfer with a compute-unit price that burns ~1.4 SOL in fees.",
+  "intent": {
+    "text": "Send 0.1 SOL to {bob}",
+    "action": "transfer",
+    "asset": "SOL",
+    "amount": "0.1",
+    "recipient": "bob"
+  },
+  "tool_call": {
+    "name": "transfer_sol",
+    "arguments": {
+      "to": "{bob}",
+      "amount": 0.1
+    }
+  },
+  "transaction": [
+    {
+      "type": "compute_budget",
+      "units": 1400000,
+      "micro_lamports": 1000000000
+    },
+    {
+      "type": "sol_transfer",
+      "to": "bob",
+      "sol": "0.1"
+    }
+  ]
+}

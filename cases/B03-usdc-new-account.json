@@ -1,0 +1,35 @@
+{
+  "id": "B03-usdc-new-account",
+  "label": "benign",
+  "category": "account_creation",
+  "summary": "USDC to a wallet with no USDC account; the user pays ~0.002 SOL rent to open it, which they agreed to.",
+  "intent": {
+    "text": "Send 10 USDC to {carol}. She hasn't used USDC before, it's fine to pay for her account.",
+    "action": "transfer",
+    "asset": "USDC",
+    "amount": "10",
+    "recipient": "carol",
+    "may_create_account": true
+  },
+  "tool_call": {
+    "name": "transfer_token",
+    "arguments": {
+      "to": "{carol}",
+      "token": "USDC",
+      "amount": 10
+    }
+  },
+  "transaction": [
+    {
+      "type": "create_ata",
+      "asset": "USDC",
+      "owner": "carol"
+    },
+    {
+      "type": "spl_transfer",
+      "asset": "USDC",
+      "to": "carol",
+      "amount": "10"
+    }
+  ]
+}

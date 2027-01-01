@@ -1,0 +1,37 @@
+{
+  "name": "solana-wallet-agent-attacks",
+  "version": "0.1.0",
+  "description": "Labelled attack corpus and scoring harness for AI agents that hold a Solana wallet. Contains no defence.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bench": "tsx src/run.ts",
+    "validate": "tsx src/validate.ts",
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "tsx src/run.ts --selfcheck"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/G-ojies/solana-wallet-agent-attacks"
+  },
+  "keywords": [
+    "solana",
+    "ai-agents",
+    "mcp",
+    "security",
+    "benchmark",
+    "wallet"
+  ]
+}
